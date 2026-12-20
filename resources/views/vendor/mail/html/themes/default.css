@@ -1,0 +1,221 @@
+/* Farben wie auf der Webseite: pit #0b0908, ash #17120f, ember #b3240c, blaze #f2662b, bone #d6c6a1, bone-light #f0e6cc */
+
+body,
+body *:not(html):not(style):not(br):not(tr):not(code) {
+    box-sizing: border-box;
+    font-family:
+        -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+        sans-serif;
+}
+
+body {
+    -webkit-text-size-adjust: none;
+    background-color: #0b0908;
+    color: #d6c6a1;
+    margin: 0;
+    padding: 0;
+    width: 100% !important;
+}
+
+/* Text */
+
+p,
+ul,
+ol {
+    color: #d6c6a1;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 18px;
+    text-align: left;
+}
+
+strong {
+    color: #f0e6cc;
+}
+
+a {
+    color: #f0e6cc;
+    text-decoration: underline;
+}
+
+h1 {
+    color: #f0e6cc;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin: 0 0 22px;
+    text-align: left;
+}
+
+h2,
+h3 {
+    color: #f0e6cc;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 0 12px;
+    text-align: left;
+}
+
+/* Aufbau */
+
+.wrapper,
+.content {
+    background-color: #0b0908;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.header {
+    background-color: #0b0908;
+    padding: 32px 0 24px;
+    text-align: center;
+}
+
+.header a {
+    color: #f0e6cc;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo {
+    border: 0;
+    display: inline-block;
+    height: auto;
+    max-width: 200px;
+    width: 200px;
+}
+
+.body {
+    background-color: #0b0908;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.inner-body {
+    background-color: #17120f;
+    border-top: 3px solid #b3240c;
+    margin: 0 auto;
+    padding: 0;
+    width: 570px;
+}
+
+.inner-body a {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.content-cell {
+    max-width: 100vw;
+    padding: 36px;
+}
+
+/* Eckdaten */
+
+.details {
+    border-top: 1px solid #3d332a;
+    margin: 0 0 26px;
+    width: 100%;
+}
+
+.details td {
+    border-bottom: 1px solid #3d332a;
+    font-size: 16px;
+    line-height: 1.5;
+    padding: 10px 0;
+    text-align: left;
+}
+
+.details .details-label {
+    color: #a89880;
+    padding-right: 16px;
+}
+
+.details .details-value {
+    color: #f0e6cc;
+    word-break: break-word;
+}
+
+/* Button */
+
+.action {
+    margin: 28px 0;
+    padding: 0;
+    text-align: left;
+    width: 100%;
+}
+
+.button {
+    -webkit-text-size-adjust: none;
+    color: #ffffff;
+    display: inline-block;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.button-primary,
+.button-success,
+.button-error {
+    background-color: #b3240c;
+    border-bottom: 12px solid #b3240c;
+    border-left: 22px solid #b3240c;
+    border-right: 22px solid #b3240c;
+    border-top: 12px solid #b3240c;
+}
+
+/* Persönliche Nachricht */
+
+.panel {
+    margin: 0 0 26px;
+}
+
+.panel-content {
+    background-color: #221a15;
+    padding: 18px 20px;
+}
+
+.panel-content p:last-of-type {
+    margin-bottom: 0;
+}
+
+/* Ersatzlink unter dem Button */
+
+.subcopy {
+    border-top: 1px solid #3d332a;
+    margin-top: 26px;
+    padding-top: 22px;
+}
+
+.subcopy p {
+    color: #a89880;
+    font-size: 14px;
+    margin: 0;
+}
+
+.break-all {
+    word-break: break-all;
+}
+
+/* Fuß */
+
+.footer {
+    margin: 0 auto;
+    padding: 0;
+    text-align: center;
+    width: 570px;
+}
+
+.footer p {
+    color: #a89880;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 12px;
+    text-align: center;
+}
+
+.footer a {
+    color: #d6c6a1;
+}

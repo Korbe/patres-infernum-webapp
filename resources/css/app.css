@@ -1,0 +1,290 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans:
+        'Barlow', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --font-display: 'Grenze Gotisch', 'Barlow', serif;
+
+    /* Öffentliche Seite: Ruß, Glut und Knochen */
+    --color-pit: #0b0908;
+    --color-ash: #17120f;
+    --color-soot: #221a15;
+    --color-ember: #b3240c;
+    --color-blaze: #f2662b;
+    --color-bone: #d6c6a1;
+    --color-bone-light: #f3ead2;
+    --color-smoke: #a39482;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.87 0 0);
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.87 0 0);
+}
+
+.dark {
+    --background: #0f0c0a;
+    --foreground: #f3ead2;
+    --card: #17120f;
+    --card-foreground: #f3ead2;
+    --popover: #17120f;
+    --popover-foreground: #f3ead2;
+    --primary: #d6c6a1;
+    --primary-foreground: #0b0908;
+    --secondary: #2a201a;
+    --secondary-foreground: #f3ead2;
+    --muted: #221a15;
+    --muted-foreground: #a99b89;
+    --accent: #2a201a;
+    --accent-foreground: #f3ead2;
+    --destructive: oklch(0.396 0.141 25.723);
+    --destructive-foreground: oklch(0.637 0.237 25.331);
+    --border: #33281f;
+    --input: #45372b;
+    --ring: #f2662b;
+    --chart-1: #e2592b;
+    --chart-2: #3f8fd0;
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --sidebar: #0b0908;
+    --sidebar-foreground: #f3ead2;
+    --sidebar-primary: oklch(0.985 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: #221a15;
+    --sidebar-accent-foreground: #f3ead2;
+    --sidebar-border: #33281f;
+    --sidebar-ring: #f2662b;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@layer components {
+    .site {
+        color-scheme: dark;
+
+        :focus-visible {
+            outline: 2px solid var(--color-blaze);
+            outline-offset: 3px;
+        }
+    }
+
+    .section-title {
+        @apply font-display text-4xl leading-none font-semibold text-balance wrap-break-word hyphens-auto text-bone-light sm:text-5xl md:text-6xl;
+    }
+
+    .site-link {
+        @apply font-medium text-bone-light underline decoration-blaze decoration-2 underline-offset-4 hover:text-blaze;
+    }
+
+    .btn-ember,
+    .btn-bone {
+        @apply inline-flex min-h-12 cursor-pointer items-center justify-center px-6 py-3 text-center font-semibold transition-colors disabled:cursor-wait disabled:opacity-60;
+    }
+
+    .btn-ember {
+        @apply bg-ember text-white hover:bg-[#d13312];
+    }
+
+    .btn-bone {
+        @apply bg-bone text-pit hover:bg-bone-light;
+    }
+
+    .site-input {
+        @apply block min-h-12 w-full border border-bone/35 bg-ash px-4 py-2.5 text-base text-bone-light placeholder:text-smoke focus:border-blaze aria-invalid:border-blaze;
+    }
+
+    .site-choice {
+        @apply flex min-h-12 cursor-pointer items-center gap-3 border border-bone/35 bg-ash px-4 text-bone-light hover:border-bone has-checked:border-bone has-checked:bg-soot;
+
+        input {
+            @apply size-4 accent-blaze;
+        }
+    }
+
+    .site-error {
+        @apply font-medium text-blaze;
+    }
+
+    .legal {
+        h2 {
+            @apply mt-10 mb-2 font-display text-3xl font-medium text-bone-light;
+        }
+
+        p {
+            @apply mt-3 max-w-[68ch] leading-relaxed;
+        }
+    }
+
+    .admin-select {
+        @apply h-9 w-full rounded-md border border-input bg-background px-3 text-base shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm;
+    }
+}
+
+/* Das Logo glimmt, die Augen des Schädels fangen kurz nach dem Laden Feuer. */
+.hero-logo img {
+    filter: drop-shadow(0 0 45px rgb(0 0 0 / 0.75));
+}
+
+.eye {
+    position: absolute;
+    width: 11%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    background: radial-gradient(
+        circle,
+        #ffe2a8 0%,
+        #ff8a2b 14%,
+        rgb(226 52 8 / 0.75) 32%,
+        transparent 66%
+    );
+    animation:
+        ignite 1.6s 0.9s ease-out backwards,
+        smoulder 5s 2.5s ease-in-out infinite;
+}
+
+@keyframes ignite {
+    0% {
+        opacity: 0;
+        scale: 0.2;
+    }
+    35% {
+        opacity: 1;
+        scale: 1.25;
+    }
+    50% {
+        opacity: 0.35;
+    }
+    100% {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes smoulder {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    42% {
+        opacity: 0.6;
+    }
+    47% {
+        opacity: 0.9;
+    }
+    54% {
+        opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Native Bedienelemente (Kalender, Checkboxen, Scrollbalken) dunkel darstellen. */
+html {
+    color-scheme: dark;
+}
