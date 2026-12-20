@@ -12,7 +12,7 @@ import type { GalleryImage } from '@/types';
 const props = defineProps<{ images: GalleryImage[] }>();
 
 defineOptions({
-    layout: { breadcrumbs: [{ title: 'Gallerie', href: index() }] },
+    layout: { breadcrumbs: [{ title: 'Galerie', href: index() }] },
 });
 
 const total = ref(0);
@@ -109,8 +109,8 @@ function saveCaption(image: GalleryImage, event: Event) {
 
 <template>
     <AdminPage
-        title="Gallerie"
-        description="Öffentlich sichtbar unter /gallerie. Bilder werden beim Hochladen verkleinert, Aufnahmeort und andere Metadaten entfernt."
+        title="Galerie"
+        description="Öffentlich sichtbar unter /galerie. Bilder werden beim Hochladen verkleinert, Aufnahmeort und andere Metadaten entfernt."
     >
         <label
             class="flex cursor-pointer flex-col items-center gap-2 rounded-lg border-2 border-dashed p-10 text-center focus-within:border-ring hover:bg-accent/50"

@@ -14,8 +14,8 @@ Route::middleware(RecordPageView::class)->group(function () {
     Route::get('/', HomeController::class)->name('home');
     Route::get('termine', EventController::class)->name('events');
     Route::get('mitglieder', MemberController::class)->name('members');
-    Route::get('gallerie', GalleryController::class)->name('gallery');
-    Route::redirect('galerie', '/gallerie', 301);
+    Route::get('galerie', GalleryController::class)->name('gallery');
+    Route::redirect('gallerie', '/galerie', 301);
     Route::get('news', [PostController::class, 'index'])->name('news.index');
     Route::get('news/{post:slug}', [PostController::class, 'show'])->name('news.show');
 
@@ -42,9 +42,9 @@ Route::middleware('auth')->group(function () {
             ->except('show')->parameters(['mitglieder' => 'member'])->names('members');
         Route::resource('news', Admin\PostController::class)
             ->except('show')->parameters(['news' => 'post'])->names('posts');
-        Route::put('gallerie/reihenfolge', [Admin\GalleryController::class, 'reorder'])->name('gallery.reorder');
-        Route::resource('gallerie', Admin\GalleryController::class)
-            ->only(['index', 'store', 'update', 'destroy'])->parameters(['gallerie' => 'image'])->names('gallery');
+        Route::put('galerie/reihenfolge', [Admin\GalleryController::class, 'reorder'])->name('gallery.reorder');
+        Route::resource('galerie', Admin\GalleryController::class)
+            ->only(['index', 'store', 'update', 'destroy'])->parameters(['galerie' => 'image'])->names('gallery');
         Route::resource('eigene-laeufe', Admin\HostedRunController::class)
             ->except('show')->parameters(['eigene-laeufe' => 'run'])->names('runs');
         Route::delete('eigene-laeufe/{run}/teilnehmerlisten', [Admin\HostedRunController::class, 'destroyParticipantLists'])

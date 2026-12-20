@@ -40,7 +40,7 @@ const mainNavItems: NavItem[] = [
     { title: 'Termine', href: events(), icon: CalendarDays },
     { title: 'News', href: posts(), icon: Newspaper },
     { title: 'Mitglieder', href: members(), icon: Users },
-    { title: 'Gallerie', href: gallery(), icon: Images },
+    { title: 'Galerie', href: gallery(), icon: Images },
     { title: 'Eigene Läufe', href: runs(), icon: Flame },
     { title: 'Laufanmeldungen', href: registrations(), icon: ClipboardList },
 ];

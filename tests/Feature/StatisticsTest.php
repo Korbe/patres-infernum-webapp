@@ -99,7 +99,7 @@ class StatisticsTest extends TestCase
             'Do Not Track' => ['/', ['DNT' => '1']],
             'Global Privacy Control' => ['/', ['Sec-GPC' => '1']],
             'Seite fehlt' => ['/news/gibt-es-nicht', []],
-            'Weiterleitung' => ['/galerie', []],
+            'Weiterleitung' => ['/gallerie', []],
             'Login' => ['/login', []],
         ];
     }

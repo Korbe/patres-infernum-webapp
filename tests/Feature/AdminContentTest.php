@@ -175,7 +175,7 @@ class AdminContentTest extends TestCase
 
             return (int) GalleryImage::query()->max('id');
         };
-        $shown = fn () => array_column($this->get('/gallerie')->inertiaProps('images'), 'id');
+        $shown = fn () => array_column($this->get('/galerie')->inertiaProps('images'), 'id');
 
         [$a, $b, $c] = [$upload(), $upload(), $upload()];
         $this->assertSame([$c, $b, $a], $shown());

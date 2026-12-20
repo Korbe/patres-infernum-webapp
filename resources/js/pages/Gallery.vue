@@ -30,9 +30,9 @@ function step(by: number) {
 </script>
 
 <template>
-    <Head title="Gallerie" />
+    <Head title="Galerie" />
     <PageHeader
-        title="Gallerie"
+        title="Galerie"
         lead="Bilder von Läufen, Ausstellungen und aus dem Vereinsleben."
     />
 

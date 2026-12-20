@@ -29,7 +29,7 @@ const links = [
     { title: 'Termine', href: events() },
     { title: 'News', href: news() },
     { title: 'Mitglieder', href: members() },
-    { title: 'Gallerie', href: gallery() },
+    { title: 'Galerie', href: gallery() },
     { title: 'Laufanmeldung', href: registration() },
 ];
 
@@ -247,6 +247,31 @@ onBeforeUnmount(() => {
                         >
                     </li>
                 </ul>
+                <a
+                    href="https://korbitsch.at"
+                    target="_blank"
+                    rel="noopener"
+                    class="mx-auto mt-4 mb-3 block w-fit"
+                >
+                    <img
+                        src="/images/korbitsch.webp"
+                        alt="Korbitsch Lukas"
+                        width="530"
+                        height="120"
+                        loading="lazy"
+                        class="h-14 w-auto"
+                    />
+                </a>
+                <p class="px-5 pb-6 text-center text-sm text-smoke">
+                    entwickelt mit ❤️ von
+                    <a
+                        href="https://korbitsch.at"
+                        target="_blank"
+                        rel="noopener"
+                        class="underline underline-offset-4 hover:text-blaze"
+                        >Ing. Lukas Korbitsch</a
+                    >
+                </p>
             </div>
         </footer>
 

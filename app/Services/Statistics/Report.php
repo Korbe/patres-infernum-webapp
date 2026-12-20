@@ -19,7 +19,7 @@ class Report
         '/' => 'Startseite',
         '/termine' => 'Termine',
         '/mitglieder' => 'Mitglieder',
-        '/gallerie' => 'Gallerie',
+        '/galerie' => 'Galerie',
         '/news' => 'News',
         '/laufanmeldung' => 'Laufanmeldung',
         '/impressum' => 'Impressum',

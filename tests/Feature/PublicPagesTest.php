@@ -25,7 +25,7 @@ class PublicPagesTest extends TestCase
             'Startseite' => ['/', 'Home'],
             'Termine' => ['/termine', 'Events'],
             'Mitglieder' => ['/mitglieder', 'Members'],
-            'Gallerie' => ['/gallerie', 'Gallery'],
+            'Galerie' => ['/galerie', 'Gallery'],
             'News' => ['/news', 'news/Index'],
             'Laufanmeldung' => ['/laufanmeldung', 'registration/Show'],
             'Impressum' => ['/impressum', 'legal/Imprint'],
@@ -107,5 +107,10 @@ class PublicPagesTest extends TestCase
         HostedRun::factory()->create(['title' => 'Neu']);
 
         $this->get('/laufanmeldung')->assertInertia(fn (Assert $page) => $page->where('run.title', 'Neu')->where('run.is_open', true));
+    }
+
+    public function test_the_old_gallery_address_still_works(): void
+    {
+        $this->get('/gallerie')->assertRedirect('/galerie');
     }
 }
