@@ -14,8 +14,8 @@ class AdminSeeder extends Seeder
     public function run(): void
     {
         User::query()->firstOrCreate(
-            ['email' => 'weihing.alexander@gmail.com'],
-            ['name' => 'Admin', 'password' => 'password'],
+            ['email' => 'info@korbitsch.at'],
+            ['name' => 'Lukas Korbitsch', 'password' => 'password'],
         );
     }
 }
