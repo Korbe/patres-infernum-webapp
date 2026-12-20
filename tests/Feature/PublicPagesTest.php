@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Event;
+use App\Models\GalleryImage;
 use App\Models\HostedRun;
 use App\Models\Member;
 use App\Models\Post;
@@ -40,9 +41,14 @@ class PublicPagesTest extends TestCase
     }
 
     #[DataProvider('pages')]
-    public function test_pages_work_with_seeded_content(string $url, string $component): void
+    public function test_pages_work_with_content(string $url, string $component): void
     {
-        $this->seed();
+        Event::factory()->create();
+        Event::factory()->create(['starts_on' => today()->subWeek()]);
+        Post::factory()->create();
+        Member::factory()->create();
+        HostedRun::factory()->create();
+        GalleryImage::query()->create(['image_path' => 'gallery/a.webp', 'thumb_path' => 'gallery/a-thumb.webp', 'width' => 1200, 'height' => 800]);
 
         $this->get($url)->assertOk()->assertInertia(fn (Assert $page) => $page->component($component));
     }
@@ -50,13 +56,17 @@ class PublicPagesTest extends TestCase
     public function test_home_fills_up_with_past_events_at_the_end_of_the_season(): void
     {
         $this->travelTo('2026-12-19 12:00');
-        $this->seed();
+        Event::factory()->create(['title' => 'Hochrindl', 'starts_on' => '2026-12-30']);
+        Event::factory()->create(['title' => 'Höllennacht', 'starts_on' => '2026-12-12']);
+        Event::factory()->count(5)->create(['starts_on' => '2026-11-20']);
+        Post::factory()->count(4)->create();
+        HostedRun::factory()->create(['registration_enabled' => false]);
 
         $this->get('/')->assertInertia(fn (Assert $page) => $page
             ->has('upcoming', 1)
             ->where('upcoming.0.title', 'Hochrindl')
             ->has('recent', 5)
-            ->where('recent.0.title', '6. Ossiacher Höllennacht')
+            ->where('recent.0.title', 'Höllennacht')
             ->where('season', 2026)
             ->has('posts', 3)
             ->where('run.is_open', false));

@@ -44,8 +44,7 @@ class AdminContentTest extends TestCase
 
     public function test_admin_pages_render(): void
     {
-        $this->seed();
-        $this->actingAs(User::query()->firstOrFail());
+        $this->actingAs(User::factory()->create());
         $registration = RunRegistration::factory()->create();
 
         foreach (['events', 'members', 'posts', 'runs'] as $resource) {
@@ -55,9 +54,9 @@ class AdminContentTest extends TestCase
 
         $this->get(route('dashboard'))->assertOk();
         $this->get(route('admin.gallery.index'))->assertOk();
-        $this->get(route('admin.events.edit', Event::query()->firstOrFail()))->assertOk();
-        $this->get(route('admin.posts.edit', Post::query()->firstOrFail()))->assertOk();
-        $this->get(route('admin.runs.edit', HostedRun::query()->firstOrFail()))->assertOk();
+        $this->get(route('admin.events.edit', Event::factory()->create()))->assertOk();
+        $this->get(route('admin.posts.edit', Post::factory()->create()))->assertOk();
+        $this->get(route('admin.runs.edit', $registration->hostedRun))->assertOk();
         $this->get(route('admin.members.edit', Member::factory()->create()))->assertOk();
         $this->get(route('admin.registrations.index'))->assertOk();
         $this->get(route('admin.registrations.show', $registration))->assertOk();
@@ -221,6 +220,6 @@ class AdminContentTest extends TestCase
         $this->seed();
 
         $this->assertSame($hash, $user->refresh()->password);
-        $this->assertSame(19, Event::query()->count());
+        $this->assertSame(1, User::query()->count());
     }
 }

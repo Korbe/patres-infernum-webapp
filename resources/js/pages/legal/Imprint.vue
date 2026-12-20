@@ -47,6 +47,12 @@ const club = useClub();
             betreffenden Inhalte oder Links umgehend.
         </p>
 
+        <h2>Einsatz von KI</h2>
+        <p>
+            Teile dieser Seite, etwa Texte oder Bilder, können mit Hilfe von
+            künstlicher Intelligenz erstellt worden sein.
+        </p>
+
         <h2>Urheberrecht</h2>
         <p>
             Texte, Bilder und Logo dieser Seite sind urheberrechtlich geschützt.
