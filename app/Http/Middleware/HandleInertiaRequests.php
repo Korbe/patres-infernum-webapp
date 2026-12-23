@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\Seo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Inertia\Middleware;
@@ -48,6 +49,8 @@ class HandleInertiaRequests extends Middleware
                 ]),
                 'analyticsId' => config('club.analytics_id'),
             ],
+            // Titel, Beschreibung und schema.org je Seite, siehe Seo und app.ts (serverHead)
+            'head' => fn () => app(Seo::class)->head($request),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }

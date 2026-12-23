@@ -11,6 +11,8 @@ const appName = import.meta.env.VITE_APP_NAME || 'Patres Infernum';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
+    // Titel, Beschreibung und schema.org kommen vom Server (Prop "head", App\Services\Seo)
+    serverHead: true,
     layout: (name) => {
         switch (true) {
             case name.startsWith('auth/'):

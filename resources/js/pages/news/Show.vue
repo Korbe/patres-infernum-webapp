@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
 import PageHeader from '@/components/site/PageHeader.vue';
 import PostCard from '@/components/site/PostCard.vue';
 import { formatDateTime } from '@/lib/format';
@@ -10,7 +10,6 @@ defineProps<{ post: Post; more: Post[] }>();
 </script>
 
 <template>
-    <Head :title="post.title" />
     <article>
         <PageHeader :title="post.title">
             <p class="mt-5 text-bone">

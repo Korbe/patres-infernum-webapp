@@ -7,6 +7,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\RunRegistrationController;
+use App\Http\Controllers\SeoController;
 use App\Http\Middleware\RecordPageView;
 use Illuminate\Support\Facades\Route;
 
@@ -28,6 +29,12 @@ Route::middleware(RecordPageView::class)->group(function () {
 
     Route::inertia('impressum', 'legal/Imprint')->name('imprint');
     Route::inertia('datenschutz', 'legal/Privacy')->name('privacy');
+});
+
+Route::controller(SeoController::class)->group(function () {
+    Route::get('sitemap.xml', 'sitemap')->name('sitemap');
+    Route::get('robots.txt', 'robots')->name('robots');
+    Route::get('llms.txt', 'llms')->name('llms');
 });
 
 Route::middleware('auth')->group(function () {

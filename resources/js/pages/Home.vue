@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import EmberCanvas from '@/components/site/EmberCanvas.vue';
 import EventRow from '@/components/site/EventRow.vue';
@@ -37,14 +37,6 @@ const history = [
 </script>
 
 <template>
-    <Head title="Krampusgruppe aus Kärnten">
-        <meta
-            head-key="description"
-            name="description"
-            content="Patres Infernum, Krampusgruppe aus Radenthein in Kärnten. Läufe, Ausstellungen, News und die Anmeldung zur Ossiacher Höllennacht."
-        />
-    </Head>
-
     <section
         class="relative isolate flex min-h-svh flex-col items-center justify-end overflow-hidden pt-20"
     >
@@ -85,6 +77,11 @@ const history = [
             class="mx-auto grid w-full max-w-6xl gap-8 px-5 pb-14 md:grid-cols-[1fr_auto] md:items-end md:px-8 md:pb-20"
         >
             <div>
+                <p
+                    class="mb-4 text-sm font-semibold tracking-[0.2em] text-blaze uppercase"
+                >
+                    Krampusgruppe aus Feldkirchen in Kärnten
+                </p>
                 <h1
                     class="max-w-3xl font-display text-5xl leading-[0.95] font-semibold text-balance text-bone-light sm:text-6xl lg:text-7xl"
                 >
@@ -161,7 +158,9 @@ const history = [
                 Nicht nur Freunde, sondern eine große Familie
             </h2>
             <p class="mt-5 max-w-2xl text-lg leading-relaxed">
-                Der Zusammenhalt steht bei uns an erster Stelle.
+                Wir sind eine Krampusgruppe aus Feldkirchen in Kärnten und bei
+                Krampus- und Perchtenläufen in ganz Kärnten und darüber hinaus
+                unterwegs. Der Zusammenhalt steht bei uns an erster Stelle.
             </p>
             <div class="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
                 <ol class="space-y-9">

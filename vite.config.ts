@@ -33,6 +33,13 @@ export default defineConfig({
         wayfinder({
             formVariants: true,
         }),
+        // Packs vue, inertia & co. into the SSR bundle: the server needs Node, but no
+        // node_modules. Build only, the dev server loads them from node_modules.
+        {
+            name: 'ssr-bundle-dependencies',
+            apply: 'build',
+            config: () => ({ ssr: { noExternal: true } }),
+        },
     ]),
     server: {
         watch: {

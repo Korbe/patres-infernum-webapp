@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
 import PageHeader from '@/components/site/PageHeader.vue';
 import { useClub } from '@/composables/useClub';
 
@@ -7,7 +6,6 @@ const club = useClub();
 </script>
 
 <template>
-    <Head title="Impressum" />
     <PageHeader title="Impressum" />
     <div class="legal mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
         <p>

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import EventRow from '@/components/site/EventRow.vue';
 import PageHeader from '@/components/site/PageHeader.vue';
@@ -20,7 +19,6 @@ const visible = (list: ClubEvent[]) =>
 </script>
 
 <template>
-    <Head title="Termine" />
     <PageHeader
         title="Termine"
         lead="Hier trefft ihr uns: bei Läufen und Ausstellungen in Kärnten und darüber hinaus."

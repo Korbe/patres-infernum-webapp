@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
 import { ChevronLeft, ChevronRight, X } from '@lucide/vue';
 import { computed, nextTick, ref, useTemplateRef } from 'vue';
 import PageHeader from '@/components/site/PageHeader.vue';
@@ -30,7 +29,6 @@ function step(by: number) {
 </script>
 
 <template>
-    <Head title="Galerie" />
     <PageHeader
         title="Galerie"
         lead="Bilder von Läufen, Ausstellungen und aus dem Vereinsleben."

@@ -36,16 +36,12 @@
         <link rel="manifest" href="/manifest.webmanifest">
 
         <meta name="theme-color" content="#0b0908">
-        <meta property="og:type" content="website">
-        <meta property="og:site_name" content="{{ config('app.name') }}">
-        <meta property="og:image" content="{{ asset('images/og.jpg') }}">
-        <meta property="og:locale" content="de_AT">
 
         @fonts
 
         @vite(['resources/css/app.css', 'resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
         <x-inertia::head>
-            <title>{{ config('app.name') }}</title>
+            {!! app(\App\Services\Seo::class)->document($page['props']['head'] ?? []) !!}
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">

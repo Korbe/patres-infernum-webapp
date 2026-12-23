@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
 import PageHeader from '@/components/site/PageHeader.vue';
 import { home } from '@/routes';
 import type { HostedRun } from '@/types';
@@ -8,9 +8,6 @@ defineProps<{ run: Pick<HostedRun, 'title' | 'slug' | 'takes_place_at'> }>();
 </script>
 
 <template>
-    <Head title="Danke für eure Anmeldung">
-        <meta head-key="robots" name="robots" content="noindex" />
-    </Head>
     <PageHeader
         title="Eure Anmeldung ist da"
         :lead="`Danke, dass ihr bei der ${run.title} dabei sein wollt. Wir haben euch eine Bestätigung per E-Mail geschickt.`"

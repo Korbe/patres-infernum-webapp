@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
 import PageHeader from '@/components/site/PageHeader.vue';
 import RegistrationForm from '@/components/site/RegistrationForm.vue';
 import { useClub } from '@/composables/useClub';
@@ -18,8 +18,6 @@ const club = useClub();
 </script>
 
 <template>
-    <Head :title="run ? `Anmeldung ${run.title}` : 'Laufanmeldung'" />
-
     <template v-if="run">
         <PageHeader :title="run.title">
             <p class="mt-5 text-xl text-bone-light">

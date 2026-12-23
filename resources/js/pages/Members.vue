@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
 import PageHeader from '@/components/site/PageHeader.vue';
 import type { Member } from '@/types';
 
@@ -7,7 +6,6 @@ defineProps<{ members: Member[] }>();
 </script>
 
 <template>
-    <Head title="Mitglieder" />
     <PageHeader title="Mitglieder" lead="Die Gesichter hinter den Masken." />
 
     <div class="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">

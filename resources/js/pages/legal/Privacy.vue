@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
 import PageHeader from '@/components/site/PageHeader.vue';
 import { useClub } from '@/composables/useClub';
 import { useConsent } from '@/composables/useConsent';
@@ -9,7 +8,6 @@ const { choice, reopen } = useConsent(club.value.analyticsId);
 </script>
 
 <template>
-    <Head title="Datenschutz" />
     <PageHeader title="Datenschutz" />
     <div class="legal mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
         <h2 class="!mt-0">Verantwortlich</h2>
@@ -104,8 +102,66 @@ const { choice, reopen } = useConsent(club.value.analyticsId);
 
         <h2>Facebook und Instagram</h2>
         <p>
-            Wir verlinken nur auf unsere Profile. Daten gehen erst dorthin, wenn
+            Wir haben eine Seite auf Facebook und ein Profil auf Instagram.
+            Anbieter ist die Meta Platforms Ireland Limited, Merrion Road,
+            Dublin 4, D04 X2K5, Irland.
+        </p>
+        <p>
+            Auf dieser Webseite verlinken wir nur auf unsere Profile. Es werden
+            keine Inhalte von Meta eingebunden. Daten gehen erst an Meta, wenn
             du einen Link anklickst.
+        </p>
+        <p>
+            Wenn du unsere Profile besuchst, verarbeitet Meta deine Daten, zum
+            Beispiel IP-Adresse, Gerät und was du dir ansiehst oder likest. Das
+            gilt auch, wenn du dort kein Konto hast. Meta setzt dafür Cookies
+            und kann Daten in die USA übertragen. Meta stützt sich dabei auf den
+            Angemessenheitsbeschluss der EU-Kommission (EU-US Data Privacy
+            Framework).
+        </p>
+        <p>
+            Meta stellt uns daraus anonyme Statistiken zur Verfügung, zum
+            Beispiel wie viele Personen unsere Beiträge gesehen haben. Wir
+            erfahren dabei nicht, wer du bist. Für diese Statistiken sind wir
+            gemeinsam mit Meta verantwortlich (Art. 26 DSGVO). Meta hat dafür
+            die Hauptverantwortung übernommen, regelt das in der
+            <a
+                href="https://www.facebook.com/legal/terms/page_controller_addendum"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="site-link"
+                >Vereinbarung zur gemeinsamen Verantwortung</a
+            >
+            und erklärt die
+            <a
+                href="https://www.facebook.com/legal/terms/information_about_page_insights_data"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="site-link"
+                >Daten für die Statistiken</a
+            >. Rechtsgrundlage ist unser Interesse, den Verein bekannt zu machen
+            und mit euch in Kontakt zu bleiben (Art. 6 Abs. 1 lit. f DSGVO).
+        </p>
+        <p>
+            Deine Rechte kannst du am einfachsten direkt bei Meta geltend
+            machen, weil nur Meta auf die Daten zugreifen kann. Du kannst dich
+            aber auch an uns wenden, wir leiten deine Anfrage weiter. Mehr dazu
+            in der
+            <a
+                href="https://www.facebook.com/privacy/policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="site-link"
+                >Datenschutzrichtlinie von Facebook</a
+            >
+            und der
+            <a
+                href="https://privacycenter.instagram.com/policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="site-link"
+                >Datenschutzrichtlinie von Instagram</a
+            >.
         </p>
 
         <h2>Deine Rechte</h2>

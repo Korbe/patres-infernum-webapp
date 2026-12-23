@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
 import PageHeader from '@/components/site/PageHeader.vue';
 import PostCard from '@/components/site/PostCard.vue';
 import type { Paginated, Post } from '@/types';
@@ -8,7 +8,6 @@ defineProps<{ posts: Paginated<Post> }>();
 </script>
 
 <template>
-    <Head title="News" />
     <PageHeader title="News" lead="Was sich bei Patres Infernum tut." />
 
     <div class="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">

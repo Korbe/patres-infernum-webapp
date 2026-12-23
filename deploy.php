@@ -18,6 +18,9 @@ set('php_fpm_service', 'php8.3-fpm');
 // Old releases kept for a rollback (default 10); the disk of the server is small
 set('keep_releases', 3);
 
+// systemd service for the Inertia SSR server (unit file: deploy/patres-infernum-ssr.service)
+set('ssr_service', 'patres-infernum-ssr');
+
 // composer install on a small server can take a while
 set('default_timeout', 900);
 
@@ -71,8 +74,8 @@ task('deploy:check_local', function () {
     info('Lokaler Stand = GitHub ('.substr($local, 0, 7).' auf '.$branch.')');
 });
 
-// Build the assets locally instead of on the server and upload the result:
-// no Node.js needed on the server, no npm running there.
+// Build the assets and the SSR bundle locally instead of on the server and upload the result:
+// no npm running there. The server only needs Node to run the SSR bundle.
 task('assets:build', function () {
     // npm ci wipes node_modules, which fails on Windows while a Vite dev server holds its
     // native modules. Only reinstall when the lockfile is newer than the installed packages.
@@ -80,14 +83,25 @@ task('assets:build', function () {
     if (! is_file($installed) || filemtime(__DIR__.'/package-lock.json') > filemtime($installed)) {
         runLocally('npm ci');
     }
-    runLocally('npm run build');
+    runLocally('npm run build:ssr');
 });
 
 task('assets:upload', function () {
     // upload() needs rsync, which Windows doesn't ship with; scp uses the same connection as dep
     $target = currentHost()->connectionString();
-    run('mkdir -p {{release_path}}/public/build');
+    run('mkdir -p {{release_path}}/public/build {{release_path}}/bootstrap/ssr');
     runLocally("scp -r public/build/. {$target}:{{release_path}}/public/build/");
+    runLocally("scp -r bootstrap/ssr/. {$target}:{{release_path}}/bootstrap/ssr/");
+});
+
+// Restart the SSR server so it loads the new bundle from the new release. Skipped while the
+// service isn't installed yet: the pages are then rendered in the browser as before.
+task('ssr:restart', function () {
+    if (test('systemctl cat {{ssr_service}} > /dev/null 2>&1')) {
+        run('sudo systemctl restart {{ssr_service}}');
+    } else {
+        warning('SSR-Dienst {{ssr_service}} ist nicht eingerichtet – siehe deploy/patres-infernum-ssr.service');
+    }
 });
 
 // Reload instead of restart: PHP-FPM empties its OPcache (the new release behind the
@@ -103,6 +117,7 @@ after('deploy:vendors', 'assets:build');
 after('assets:build', 'assets:upload');
 
 after('deploy:success', 'fpm:reload');
+after('deploy:success', 'ssr:restart');
 
 after('deploy:setup', 'deploy:unlock');
 after('deploy:failed', 'deploy:unlock');

@@ -8,7 +8,7 @@ return [
     'country' => 'Österreich',
     'email' => 'patres.infernum@gmail.com',
     'phones' => ['0677 625 20 991', '0664 24 80 139'],
-    'zvr' => env('CLUB_ZVR'),
+    'zvr' => '1120003504',
     'facebook' => 'https://www.facebook.com/patres.infernum/',
     'instagram' => 'https://www.instagram.com/patresinfernum/',
 
