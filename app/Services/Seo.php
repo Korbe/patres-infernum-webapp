@@ -34,7 +34,8 @@ class Seo
         }
 
         $title = $this->documentTitle($page['title']);
-        $url = $page['canonical'] ?? $request->url();
+        // Aus dem Pfad gebaut, damit auch /index.php/... auf die normale Adresse verweist.
+        $url = $page['canonical'] ?? url($request->path());
         $image = $page['image'] ?? asset('images/og.jpg');
 
         $tags = [
@@ -116,7 +117,7 @@ class Seo
             'news.index' => [
                 'title' => 'News',
                 'description' => 'Neuigkeiten von Patres Infernum, der Krampusgruppe aus '.self::PLACE.'.',
-                'canonical' => $request->integer('page') > 1 ? $request->fullUrlWithQuery(['page' => $request->integer('page')]) : null,
+                'canonical' => $request->integer('page') > 1 ? route('news.index', ['page' => $request->integer('page')]) : null,
             ],
             'news.show' => $this->post($request->route('post')),
             'registration.current', 'registration.show' => $this->registration($request->route('run') ?? HostedRun::current()),
@@ -207,7 +208,7 @@ class Seo
             'image' => asset('images/og.jpg'),
             'foundingDate' => '2018',
             'email' => $club['email'],
-            'telephone' => $club['phones'][0] ?? null,
+            'telephone' => isset($club['phones'][0]) ? preg_replace(['/\s+/', '/^0/'], ['', '+43'], $club['phones'][0]) : null,
             'address' => [
                 '@type' => 'PostalAddress',
                 'streetAddress' => $club['street'],
@@ -261,6 +262,7 @@ class Seo
                     default => "Krampuslauf {$event->title}",
                 },
                 'description' => $event->description ?: null,
+                'image' => asset('images/og.jpg'),
                 'startDate' => $start,
                 'endDate' => $event->ends_on?->toDateString(),
                 'eventStatus' => 'https://schema.org/EventScheduled',
@@ -281,6 +283,7 @@ class Seo
             '@type' => 'Event',
             'name' => $run->title,
             'description' => Str::limit(Str::squish($run->intro), 300),
+            'image' => asset('images/og.jpg'),
             'startDate' => $run->takes_place_at->toIso8601String(),
             'eventStatus' => 'https://schema.org/EventScheduled',
             'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',

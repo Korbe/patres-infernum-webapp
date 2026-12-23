@@ -57,7 +57,10 @@ function step(by: number) {
                 >
                     <img
                         :src="image.thumb_url"
-                        :alt="image.caption ?? ''"
+                        :alt="
+                            image.caption ??
+                            `Patres Infernum, Bild ${index + 1}`
+                        "
                         :width="image.width"
                         :height="image.height"
                         loading="lazy"

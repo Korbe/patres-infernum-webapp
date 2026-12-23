@@ -82,10 +82,10 @@ onBeforeUnmount(() => {
                     class="flex items-center gap-3 font-display text-2xl font-semibold text-bone-light"
                 >
                     <img
-                        src="/images/emblem.webp"
+                        src="/images/emblem-180.webp"
                         alt=""
-                        width="425"
-                        height="313"
+                        width="180"
+                        height="133"
                         class="h-11 w-auto"
                     />
                     {{ club.name }}
@@ -159,10 +159,10 @@ onBeforeUnmount(() => {
             >
                 <div>
                     <img
-                        src="/images/logo.webp"
+                        src="/images/logo-480.webp"
                         :alt="`Logo von ${club.name}`"
-                        width="872"
-                        height="858"
+                        width="480"
+                        height="472"
                         loading="lazy"
                         class="w-36"
                     />
@@ -229,7 +229,7 @@ onBeforeUnmount(() => {
                             >Datenschutz</Link
                         >
                     </li>
-                    <li>
+                    <li v-if="club.analyticsId">
                         <button
                             type="button"
                             class="cursor-pointer hover:text-blaze"

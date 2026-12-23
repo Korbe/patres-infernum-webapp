@@ -12,7 +12,7 @@ defineProps<{ post: Post }>();
         <div class="aspect-[16/10] overflow-hidden bg-soot">
             <img
                 v-if="post.image_url"
-                :src="post.image_url"
+                :src="post.thumb_url ?? post.image_url"
                 alt=""
                 loading="lazy"
                 class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -21,6 +21,8 @@ defineProps<{ post: Post }>();
                 <img
                     src="/images/emblem.webp"
                     alt=""
+                    width="425"
+                    height="313"
                     loading="lazy"
                     class="w-2/5 opacity-40"
                 />

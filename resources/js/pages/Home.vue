@@ -51,14 +51,21 @@ const history = [
         <EmberCanvas class="-z-10" />
 
         <div class="flex w-full flex-1 items-center justify-center px-5">
-            <div class="hero-logo relative">
+            <!-- Feste Breite, damit der Text darunter beim Laden des Logos nicht springt -->
+            <div class="hero-logo relative w-[min(100%,58.9svh,872px)]">
                 <img
-                    src="/images/logo.webp"
+                    src="/images/logo-680.webp"
+                    srcset="
+                        /images/logo-480.webp 480w,
+                        /images/logo-680.webp 680w,
+                        /images/logo.webp     872w
+                    "
+                    sizes="min(100vw - 40px, 58.9svh, 872px)"
                     alt="Patres Infernum, gegründet 2018"
                     width="872"
                     height="858"
                     fetchpriority="high"
-                    class="h-auto max-h-[58svh] w-auto max-w-full"
+                    class="h-auto w-full"
                 />
                 <span
                     aria-hidden="true"
@@ -77,15 +84,16 @@ const history = [
             class="mx-auto grid w-full max-w-6xl gap-8 px-5 pb-14 md:grid-cols-[1fr_auto] md:items-end md:px-8 md:pb-20"
         >
             <div>
-                <p
-                    class="mb-4 text-sm font-semibold tracking-[0.2em] text-blaze uppercase"
-                >
-                    Krampusgruppe aus Feldkirchen in Kärnten
-                </p>
-                <h1
-                    class="max-w-3xl font-display text-5xl leading-[0.95] font-semibold text-balance text-bone-light sm:text-6xl lg:text-7xl"
-                >
-                    Grüß euch, liebe Fans, Freunde und Sponsoren!
+                <h1>
+                    <span
+                        class="mb-4 block text-sm font-semibold tracking-[0.2em] text-blaze uppercase"
+                        >Krampusgruppe aus Feldkirchen in Kärnten</span
+                    >
+                    <span class="sr-only">: </span>
+                    <span
+                        class="block max-w-3xl font-display text-5xl leading-[0.95] font-semibold text-balance text-bone-light sm:text-6xl lg:text-7xl"
+                        >Grüß euch, liebe Fans, Freunde und Sponsoren!</span
+                    >
                 </h1>
                 <p
                     class="mt-4 max-w-xl text-lg leading-relaxed text-bone-light"
@@ -180,6 +188,8 @@ const history = [
                 </ol>
                 <img
                     src="/images/team.webp"
+                    srcset="/images/team-800.webp 800w, /images/team.webp 1330w"
+                    sizes="(min-width: 1024px) 520px, 100vw"
                     alt="Gruppenfoto von Patres Infernum bei Nacht, einige bereits im Fell"
                     width="1330"
                     height="650"

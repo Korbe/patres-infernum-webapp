@@ -91,6 +91,39 @@ class SeoTest extends TestCase
             ->assertDontSee('/admin');
     }
 
+    public function test_a_finished_run_is_listed_with_its_own_address(): void
+    {
+        $run = HostedRun::factory()->create(['takes_place_at' => now()->subWeek(), 'registration_deadline' => today()->subMonth()]);
+
+        $this->get('/sitemap.xml')
+            ->assertSee('<loc>'.route('registration.show', $run).'</loc>', false)
+            ->assertDontSee('<loc>'.route('registration.current').'</loc>', false);
+    }
+
+    public function test_the_canonical_address_is_clean(): void
+    {
+        $this->get('/termine?utm_source=facebook')->assertSee('rel="canonical" href="'.route('events').'"', false);
+        $this->get('/news?page=2&utm_source=facebook')->assertSee('rel="canonical" href="'.route('news.index').'?page=2"', false);
+    }
+
+    public function test_events_carry_image_and_the_club_an_international_phone_number(): void
+    {
+        Event::factory()->create(['starts_on' => today()->addWeek()]);
+
+        $this->get('/termine')
+            ->assertSee('"telephone":"+4367762520991"', false)
+            ->assertSee('"@type":"Event"', false)
+            ->assertSee('"image":"'.asset('images/og.jpg').'","startDate"', false);
+    }
+
+    public function test_missing_pages_get_a_german_error_page_with_a_way_back(): void
+    {
+        $this->get('/gibtsnicht')->assertNotFound()
+            ->assertSee('Seite nicht gefunden')
+            ->assertSee('href="/"', false)
+            ->assertDontSee('Not Found');
+    }
+
     public function test_robots_txt_points_to_the_sitemap_and_keeps_the_admin_area_out(): void
     {
         $this->get('/robots.txt')->assertOk()

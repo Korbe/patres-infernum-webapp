@@ -36,6 +36,27 @@ class ImageStore
         return [...$full, 'thumb_path' => $thumb['path']];
     }
 
+    /**
+     * Vorschaubild für ein bereits gespeichertes Bild. Es landet im selben Ordner wie das Original.
+     *
+     * @return array{width: int, height: int, thumb_path: string}|null
+     */
+    public function thumbnailFor(string $path): ?array
+    {
+        $contents = Storage::disk('public')->get($path);
+        $image = $contents ? @imagecreatefromstring($contents) : false;
+
+        if ($image === false) {
+            return null;
+        }
+
+        return [
+            'width' => imagesx($image),
+            'height' => imagesy($image),
+            'thumb_path' => $this->write($image, dirname($path), 800)['path'],
+        ];
+    }
+
     public function delete(?string ...$paths): void
     {
         Storage::disk('public')->delete(array_values(array_filter($paths)));

@@ -21,12 +21,25 @@ const { choice, reopen } = useConsent(club.value.analyticsId);
 
         <h2>Besuch der Webseite</h2>
         <p>
-            Beim Aufruf verarbeitet unser Hosting-Anbieter technisch notwendige
-            Daten wie IP-Adresse, Zeitpunkt, Browser und aufgerufene Seite. Das
-            ist nötig, um die Seite sicher auszuliefern (Art. 6 Abs. 1 lit. f
-            DSGVO).
+            Beim Aufruf verarbeitet unser Server technisch notwendige Daten wie
+            IP-Adresse, Zeitpunkt, Browser und aufgerufene Seite. Das ist nötig,
+            um die Seite sicher auszuliefern (Art. 6 Abs. 1 lit. f DSGVO). Diese
+            Protokolle werden nach kurzer Zeit automatisch gelöscht.
         </p>
-
+        <p>
+            Den Server mieten wir bei der DigitalOcean, LLC, USA. Sie
+            verarbeitet die Daten in unserem Auftrag. Der Server steht zurzeit
+            in den USA. DigitalOcean ist nach dem EU-US Data Privacy Framework
+            zertifiziert, sonst gelten die Standardvertragsklauseln der EU. Das
+            steht im
+            <a
+                href="https://www.digitalocean.com/legal/data-processing-agreement"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="site-link"
+                >Vertrag zur Auftragsverarbeitung</a
+            >.
+        </p>
         <p>
             Dein Browser speichert eine kleine Hinweisseite, die erscheint, wenn
             du offline bist. Sie enthält keine Daten über dich.
@@ -57,48 +70,81 @@ const { choice, reopen } = useConsent(club.value.analyticsId);
             Angaben aus dem Formular, die Unterschrift und die hochgeladene
             Teilnehmerliste mit Namen und Geburtsdaten. Wir verwenden sie nur,
             um den Lauf zu organisieren (Art. 6 Abs. 1 lit. b und f DSGVO), und
-            geben sie nicht an Dritte weiter, außer eine Behörde verlangt es.
-            Die Teilnehmerlisten löschen wir, sobald der Lauf abgewickelt ist.
-            Wer eine Liste hochlädt, informiert bitte die darauf genannten
+            geben sie sonst nicht an Dritte weiter, außer eine Behörde verlangt
+            es. Wer eine Liste hochlädt, informiert bitte die darauf genannten
             Personen, bei Kindern die Eltern.
+        </p>
+        <p>
+            Die Teilnehmerlisten löschen wir, sobald der Lauf abgewickelt ist.
+            Die übrigen Angaben und die Unterschrift behalten wir nur, solange
+            wir sie für den Lauf oder für Ansprüche daraus brauchen. Danach
+            löschen wir auch sie.
+        </p>
+
+        <h2>E-Mail</h2>
+        <p>
+            Unser Postfach liegt bei Gmail (Google Ireland Limited, Gordon
+            House, Barrow Street, Dublin 4, Irland). Schreibst du uns oder
+            meldet ihr euch zu einem Lauf an, kommen dort Name, Kontaktdaten und
+            Nachricht an. Google kann Daten auch in den USA verarbeiten. Die
+            Teilnehmerliste und die Unterschrift sind in diesen E-Mails nicht
+            enthalten. Wir verwenden die Daten nur, um dir zu antworten oder den
+            Lauf zu organisieren (Art. 6 Abs. 1 lit. b und f DSGVO).
+        </p>
+
+        <h2>Fotos</h2>
+        <p>
+            Fotos und Namen unserer Mitglieder zeigen wir nur mit ihrer
+            Einwilligung, bei Kindern mit der Einwilligung der Eltern (Art. 6
+            Abs. 1 lit. a DSGVO). Auf Bildern von Läufen können auch Zuschauer
+            zu sehen sein. Wir zeigen sie, um über unser Brauchtum zu berichten
+            (Art. 6 Abs. 1 lit. f DSGVO). Möchtest du auf einem Bild nicht zu
+            sehen sein, schreib uns, dann nehmen wir es herunter.
         </p>
 
         <h2>Cookies</h2>
         <p>
             Wir setzen technisch notwendige Cookies, damit Formulare und Login
-            sicher funktionieren. Deine Entscheidung im Cookie-Hinweis merkt
-            sich dein Browser. Für beides ist keine Zustimmung nötig.
+            sicher funktionieren. Dafür ist keine Zustimmung nötig.
+            <template v-if="club.analyticsId"
+                >Google Analytics setzt weitere Cookies, aber nur, wenn du
+                zustimmst. Deine Entscheidung merkt sich dein Browser.</template
+            >
         </p>
 
-        <h2>Google Analytics</h2>
-        <p>
-            Wenn du zustimmst, verwenden wir Google Analytics 4 der Google
-            Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.
-            Google setzt dafür Cookies und wertet aus, welche Seiten besucht
-            werden, mit welchem Gerät und ungefähr von wo. IP-Adressen werden
-            dabei laut Google nicht gespeichert. Daten können auch in die USA
-            übertragen werden. Rechtsgrundlage ist deine Einwilligung (Art. 6
-            Abs. 1 lit. a DSGVO, § 165 Abs. 3 TKG 2021). Ohne Zustimmung wird
-            Google Analytics nicht geladen. Mehr dazu in der
-            <a
-                href="https://policies.google.com/privacy?hl=de"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="site-link"
-                >Datenschutzerklärung von Google</a
-            >.
-        </p>
-        <p>
-            Du kannst deine Entscheidung jederzeit ändern<template v-if="choice"
-                >. Zurzeit hast du Google Analytics
-                {{
-                    choice === 'accepted' ? 'akzeptiert' : 'abgelehnt'
-                }}</template
-            >.
-        </p>
-        <button type="button" class="btn-bone mt-4" @click="reopen">
-            Cookie-Einstellungen öffnen
-        </button>
+        <template v-if="club.analyticsId">
+            <h2>Google Analytics</h2>
+            <p>
+                Wenn du zustimmst, verwenden wir Google Analytics 4 der Google
+                Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.
+                Google setzt dafür Cookies und wertet aus, welche Seiten besucht
+                werden, mit welchem Gerät und ungefähr von wo. IP-Adressen
+                werden dabei laut Google nicht gespeichert. Daten können auch in
+                die USA übertragen werden. Rechtsgrundlage ist deine
+                Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 165 Abs. 3 TKG
+                2021). Ohne Zustimmung wird Google Analytics nicht geladen. Mehr
+                dazu in der
+                <a
+                    href="https://policies.google.com/privacy?hl=de"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="site-link"
+                    >Datenschutzerklärung von Google</a
+                >.
+            </p>
+            <p>
+                Du kannst deine Entscheidung jederzeit ändern<template
+                    v-if="choice"
+                    >. Zurzeit hast du Google Analytics
+                    {{
+                        choice === 'accepted' ? 'akzeptiert' : 'abgelehnt'
+                    }}</template
+                >.
+            </p>
+            <button type="button" class="btn-bone mt-4" @click="reopen">
+                Cookie-Einstellungen öffnen
+            </button>
+        </template>
 
         <h2>Facebook und Instagram</h2>
         <p>

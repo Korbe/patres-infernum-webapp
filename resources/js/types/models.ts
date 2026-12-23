@@ -33,6 +33,9 @@ export type Post = {
     slug: string;
     body: string | null;
     image_url: string | null;
+    thumb_url: string | null;
+    image_width: number | null;
+    image_height: number | null;
     published_at: string | null;
 };
 

@@ -32,7 +32,7 @@ const when = computed(() => {
 <template>
     <li
         class="grid grid-cols-[4.5rem_1fr] items-center gap-x-5 border-t border-bone/15 py-5 sm:grid-cols-[6rem_1fr_auto] sm:gap-x-8"
-        :class="{ 'opacity-75': past }"
+        :class="{ 'opacity-85': past }"
     >
         <time
             :datetime="event.starts_on"

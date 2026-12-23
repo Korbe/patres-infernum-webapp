@@ -19,7 +19,11 @@ class SeoController extends Controller
         $pages = collect(['home', 'events', 'members', 'gallery', 'news.index', 'imprint', 'privacy'])
             ->map(fn (string $name) => ['loc' => route($name), 'lastmod' => null]);
 
+        // Ohne kommenden Lauf zeigt /laufanmeldung den letzten, also gehört dessen Adresse in die Sitemap.
         $runs = HostedRun::query()->where('takes_place_at', '>', now())->orderBy('takes_place_at')->get();
+        if ($runs->isEmpty() && $last = HostedRun::current()) {
+            $runs->push($last);
+        }
         $pages = $pages->concat($runs->isEmpty()
             ? [['loc' => route('registration.current'), 'lastmod' => null]]
             : $runs->map(fn (HostedRun $run) => ['loc' => route('registration.show', $run), 'lastmod' => $run->updated_at]));

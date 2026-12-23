@@ -13,6 +13,8 @@ use Inertia\Response;
 
 class PostController extends Controller
 {
+    private const NO_IMAGE = ['image_path' => null, 'thumb_path' => null, 'image_width' => null, 'image_height' => null];
+
     public function __construct(private readonly ImageStore $images) {}
 
     public function index(): Response
@@ -33,7 +35,7 @@ class PostController extends Controller
         Post::query()->create([
             ...$request->safe()->only(['title', 'body', 'published_at']),
             'slug' => UniqueSlug::for(Post::class, $request->string('title')->value()),
-            'image_path' => $this->uploadedPath($request),
+            ...$this->uploadedImage($request) ?? [],
         ]);
 
         return $this->done('admin.posts.index', 'News angelegt.');
@@ -46,14 +48,14 @@ class PostController extends Controller
 
     public function update(PostRequest $request, Post $post): RedirectResponse
     {
-        $old = $post->image_path;
-        $new = $this->uploadedPath($request) ?? ($request->boolean('remove_image') ? null : $old);
+        $old = [$post->image_path, $post->thumb_path];
+        $image = $this->uploadedImage($request) ?? ($request->boolean('remove_image') ? self::NO_IMAGE : []);
 
         // Der Slug bleibt gleich, damit geteilte Links weiter funktionieren.
-        $post->update([...$request->safe()->only(['title', 'body', 'published_at']), 'image_path' => $new]);
+        $post->update([...$request->safe()->only(['title', 'body', 'published_at']), ...$image]);
 
-        if ($old !== $new) {
-            $this->images->delete($old);
+        if ($image !== []) {
+            $this->images->delete(...$old);
         }
 
         return $this->done('admin.posts.index', 'News gespeichert.');
@@ -62,15 +64,29 @@ class PostController extends Controller
     public function destroy(Post $post): RedirectResponse
     {
         $post->delete();
-        $this->images->delete($post->image_path);
+        $this->images->delete($post->image_path, $post->thumb_path);
 
         return $this->done('admin.posts.index', 'News gelöscht.');
     }
 
-    private function uploadedPath(PostRequest $request): ?string
+    /**
+     * @return array{image_path: string, thumb_path: string, image_width: int, image_height: int}|null
+     */
+    private function uploadedImage(PostRequest $request): ?array
     {
         $file = $request->file('image');
 
-        return $file ? $this->images->store($file, 'news')['path'] : null;
+        if (! $file) {
+            return null;
+        }
+
+        $image = $this->images->storeWithThumbnail($file, 'news');
+
+        return [
+            'image_path' => $image['path'],
+            'thumb_path' => $image['thumb_path'],
+            'image_width' => $image['width'],
+            'image_height' => $image['height'],
+        ];
     }
 }

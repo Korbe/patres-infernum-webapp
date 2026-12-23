@@ -11,6 +11,7 @@ use App\Models\RunRegistration;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -127,6 +128,48 @@ class AdminContentTest extends TestCase
         $this->put(route('admin.members.reorder'), ['ids' => [$id['Anna'], $id['Anna']]])->assertSessionHasErrors();
         $this->put(route('admin.members.reorder'), ['ids' => [99999]])->assertSessionHasErrors();
         $this->assertSame(['Clara', 'Anna', 'Bernd', 'Doris'], $names());
+    }
+
+    public function test_news_images_get_a_thumbnail_that_is_removed_with_them(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $data = ['title' => 'Höllennacht', 'body' => 'Text', 'published_at' => null];
+
+        $this->post(route('admin.posts.store'), [...$data, 'image' => UploadedFile::fake()->image('lauf.jpg', 1000, 1600)])->assertSessionHasNoErrors();
+        $post = Post::query()->firstOrFail();
+        $this->assertSame([1000, 1600], [$post->image_width, $post->image_height]);
+        $this->assertSame(800, getimagesizefromstring((string) Storage::disk('public')->get((string) $post->thumb_path))[1]);
+        $this->assertCount(2, Storage::disk('public')->allFiles());
+
+        // Ohne neues Bild bleibt alles, mit neuem Bild verschwinden die alten Dateien.
+        $this->put(route('admin.posts.update', $post), $data)->assertSessionHasNoErrors();
+        $this->assertSame($post->thumb_path, $post->refresh()->thumb_path);
+        $this->put(route('admin.posts.update', $post), [...$data, 'image' => UploadedFile::fake()->image('neu.jpg', 400, 200)]);
+        $this->assertSame(400, $post->refresh()->image_width);
+        $this->assertCount(2, Storage::disk('public')->allFiles());
+
+        $this->put(route('admin.posts.update', $post), [...$data, 'remove_image' => true]);
+        $this->assertNull($post->refresh()->thumb_url);
+        $this->assertCount(0, Storage::disk('public')->allFiles());
+    }
+
+    public function test_existing_news_images_get_a_thumbnail_during_the_update(): void
+    {
+        $image = UploadedFile::fake()->image('alt.webp', 1066, 1600)->getContent();
+        Storage::disk('public')->put('news/alt.webp', (string) $image);
+        $migration = require database_path('migrations/2026_12_23_100000_add_thumbnails_to_posts.php');
+
+        $migration->down();
+        $row = ['body' => null, 'published_at' => now(), 'created_at' => now(), 'updated_at' => now()->subYear()];
+        DB::table('posts')->insert([...$row, 'title' => 'Alt', 'slug' => 'alt', 'image_path' => 'news/alt.webp']);
+        DB::table('posts')->insert([...$row, 'title' => 'Datei fehlt', 'slug' => 'fehlt', 'image_path' => 'news/fehlt.webp']);
+        $migration->up();
+
+        $post = Post::query()->where('slug', 'alt')->firstOrFail();
+        $this->assertSame([1066, 1600], [$post->image_width, $post->image_height]);
+        $this->assertSame(800, getimagesizefromstring((string) Storage::disk('public')->get((string) $post->thumb_path))[1]);
+        $this->assertTrue($post->updated_at->isLastYear());
+        $this->assertSame('/storage/news/fehlt.webp', Post::query()->where('slug', 'fehlt')->firstOrFail()->thumb_url);
     }
 
     public function test_posts_get_unique_slugs_that_survive_renaming(): void

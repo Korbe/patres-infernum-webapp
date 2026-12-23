@@ -63,7 +63,8 @@ export function useConsent(analyticsId: string | null) {
         const stored = localStorage.getItem(STORAGE_KEY);
         choice.value =
             stored === 'accepted' || stored === 'declined' ? stored : null;
-        bannerOpen.value = choice.value === null;
+        // Ohne Analytics gibt es nichts zuzustimmen, dann kommt auch kein Hinweis.
+        bannerOpen.value = Boolean(analyticsId) && choice.value === null;
 
         if (choice.value === 'accepted' && analyticsId) {
             loadAnalytics(analyticsId);

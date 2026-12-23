@@ -1,12 +1,24 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
+import { computed } from 'vue';
 import PageHeader from '@/components/site/PageHeader.vue';
 import PostCard from '@/components/site/PostCard.vue';
 import { formatDateTime } from '@/lib/format';
 import { index } from '@/routes/news';
 import type { Post } from '@/types';
 
-defineProps<{ post: Post; more: Post[] }>();
+const props = defineProps<{ post: Post; more: Post[] }>();
+
+// Platz fürs Bild schon vor dem Laden freihalten, damit der Text nicht springt.
+const imageStyle = computed(() => {
+    const { image_width: width, image_height: height } = props.post;
+
+    return width && height
+        ? {
+              width: `min(100%, ${width}px, ${((75 * width) / height).toFixed(2)}svh)`,
+          }
+        : undefined;
+});
 </script>
 
 <template>
@@ -25,8 +37,11 @@ defineProps<{ post: Post; more: Post[] }>();
             <img
                 v-if="post.image_url"
                 :src="post.image_url"
-                alt=""
-                class="mb-10 max-h-[75svh] max-w-full"
+                :alt="`Bild zu: ${post.title}`"
+                :width="post.image_width ?? undefined"
+                :height="post.image_height ?? undefined"
+                :style="imageStyle"
+                class="mb-10 h-auto max-h-[75svh] w-auto max-w-full"
             />
             <p
                 v-if="post.body"
