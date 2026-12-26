@@ -13,28 +13,28 @@ class SeoTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_the_home_page_names_krampus_and_feldkirchen_for_search_engines(): void
+    public function test_the_home_page_names_krampus_and_ossiach_for_search_engines(): void
     {
         Event::factory()->create(['title' => 'Hochrindl', 'starts_on' => today()->addWeek(), 'starts_at' => '18:00']);
 
         $this->get('/')->assertOk()
-            ->assertSee('<title data-inertia="title">Krampusgruppe aus Feldkirchen in Kärnten - Patres Infernum</title>', false)
-            ->assertSee('name="description" content="Patres Infernum ist eine Krampusgruppe aus Feldkirchen in Kärnten.', false)
+            ->assertSee('<title data-inertia="title">Krampusgruppe aus Ossiach in Kärnten - Patres Infernum</title>', false)
+            ->assertSee('name="description" content="Patres Infernum ist eine Krampusgruppe aus Ossiach in Kärnten.', false)
             ->assertSee('<link data-inertia="canonical" rel="canonical" href="'.url('/').'">', false)
-            ->assertSee('property="og:title" content="Krampusgruppe aus Feldkirchen in Kärnten - Patres Infernum"', false)
+            ->assertSee('property="og:title" content="Krampusgruppe aus Ossiach in Kärnten - Patres Infernum"', false)
             ->assertSee('"@type":"Organization"', false)
             ->assertSee('"@type":"WebSite"', false)
             ->assertSee('"name":"Krampuslauf Hochrindl"', false)
             ->assertDontSee('name="robots"', false);
 
         $home = file_get_contents(resource_path('js/pages/Home.vue'));
-        $this->assertStringContainsString('Krampusgruppe aus Feldkirchen in Kärnten', (string) $home);
+        $this->assertStringContainsString('Krampusgruppe aus Ossiach in Kärnten', (string) $home);
         $this->assertStringContainsString('Perchtenläufen', (string) $home);
     }
 
     public function test_every_public_page_has_its_own_title_and_description(): void
     {
-        $post = Post::factory()->create(['title' => 'Saisonstart', 'body' => 'Heuer laufen wir in Feldkirchen.']);
+        $post = Post::factory()->create(['title' => 'Saisonstart', 'body' => 'Heuer laufen wir in Ossiach.']);
         $run = HostedRun::factory()->create(['title' => 'Höllennacht']);
 
         $pages = [
@@ -50,7 +50,7 @@ class SeoTest extends TestCase
         }
 
         $this->get("/news/{$post->slug}")
-            ->assertSee('content="Heuer laufen wir in Feldkirchen."', false)
+            ->assertSee('content="Heuer laufen wir in Ossiach."', false)
             ->assertSee('"@type":"NewsArticle"', false);
 
         // Die allgemeine Anmeldeseite verweist auf die Seite des Laufs, damit es keinen doppelten Inhalt gibt.
@@ -141,7 +141,7 @@ class SeoTest extends TestCase
         $this->get('/llms.txt')->assertOk()
             ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
             ->assertSee('# Patres Infernum')
-            ->assertSee('Krampusgruppe aus Feldkirchen in Kärnten')
+            ->assertSee('Krampusgruppe aus Ossiach in Kärnten')
             ->assertSee('ZVR-Zahl: 1120003504')
             ->assertSee(', 18:00 Uhr: Hochrindl (Lauf), Hochrindl Alm')
             ->assertDontSee('Vorbei')

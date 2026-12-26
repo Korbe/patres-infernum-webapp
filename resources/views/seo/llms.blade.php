@@ -3,7 +3,7 @@
 
 > {!! $tagline !!} (Österreich), gegründet 2018. Wir sind bei Krampus- und Perchtenläufen in Kärnten und darüber hinaus unterwegs, zeigen unsere Masken und Felle bei Ausstellungen und veranstalten einen eigenen Lauf{!! $run ? ': die '.$run->title : '' !!}.
 
-- Ort: Feldkirchen in Kärnten
+- Ort: Ossiach in Kärnten
 - Gegründet: Jänner 2018
 - Seit 2019 mit eigener Kindergruppe: Patres Infernum Kids
 - Seit 2022 Partner von Lautstark gegen Krebs Österreich

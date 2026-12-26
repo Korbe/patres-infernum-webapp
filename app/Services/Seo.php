@@ -18,7 +18,7 @@ use Illuminate\Support\Str;
  */
 class Seo
 {
-    public const PLACE = 'Feldkirchen in Kärnten';
+    public const PLACE = 'Ossiach in Kärnten';
 
     public const TAGLINE = 'Krampusgruppe aus '.self::PLACE;
 
@@ -219,7 +219,7 @@ class Seo
             'location' => [
                 '@type' => 'Place',
                 'name' => self::PLACE,
-                'address' => ['@type' => 'PostalAddress', 'addressLocality' => self::PLACE, 'addressRegion' => 'Kärnten', 'addressCountry' => 'AT'],
+                'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Ossiach', 'addressRegion' => 'Kärnten', 'addressCountry' => 'AT'],
             ],
             'knowsAbout' => ['Krampus', 'Perchten', 'Krampuslauf', 'Brauchtum'],
             'identifier' => $club['zvr'] ? ['@type' => 'PropertyValue', 'propertyID' => 'ZVR', 'value' => $club['zvr']] : null,

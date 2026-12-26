@@ -87,7 +87,7 @@ const history = [
                 <h1>
                     <span
                         class="mb-4 block text-sm font-semibold tracking-[0.2em] text-blaze uppercase"
-                        >Krampusgruppe aus Feldkirchen in Kärnten</span
+                        >Krampusgruppe aus Ossiach in Kärnten</span
                     >
                     <span class="sr-only">: </span>
                     <span
@@ -166,7 +166,7 @@ const history = [
                 Nicht nur Freunde, sondern eine große Familie
             </h2>
             <p class="mt-5 max-w-2xl text-lg leading-relaxed">
-                Wir sind eine Krampusgruppe aus Feldkirchen in Kärnten und bei
+                Wir sind eine Krampusgruppe aus Ossiach in Kärnten und bei
                 Krampus- und Perchtenläufen in ganz Kärnten und darüber hinaus
                 unterwegs. Der Zusammenhalt steht bei uns an erster Stelle.
             </p>
