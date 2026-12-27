@@ -93,11 +93,14 @@ class AdminContentTest extends TestCase
         $first = (string) $member->image_path;
         Storage::disk('public')->assertExists($first);
         $this->assertStringEndsWith('.webp', $first);
+        Storage::disk('public')->assertExists((string) $member->thumb_path);
+        $this->assertCount(2, Storage::disk('public')->allFiles('members'));
 
         $this->put(route('admin.members.update', $member), [
             'name' => 'Max', 'role' => 'Obmann', 'image' => UploadedFile::fake()->image('neu.png', 300, 300),
         ])->assertSessionHasNoErrors();
         Storage::disk('public')->assertMissing($first);
+        $this->assertCount(2, Storage::disk('public')->allFiles('members'));
 
         $this->put(route('admin.members.update', $member), ['name' => 'Max', 'role' => 'Obmann', 'remove_image' => true]);
         $this->assertNull($member->refresh()->image_path);

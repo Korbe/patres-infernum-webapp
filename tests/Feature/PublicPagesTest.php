@@ -9,6 +9,7 @@ use App\Models\Member;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -95,6 +96,14 @@ class PublicPagesTest extends TestCase
         Member::factory()->create(['name' => 'Erster', 'sort_order' => 10]);
 
         $this->get('/mitglieder')->assertInertia(fn (Assert $page) => $page->where('members.0.name', 'Erster'));
+    }
+
+    public function test_members_without_a_thumbnail_show_the_full_image(): void
+    {
+        Member::factory()->create(['image_path' => 'members/alt.webp']);
+
+        $this->get('/mitglieder')->assertInertia(fn (Assert $page) => $page
+            ->where('members.0.thumb_url', Storage::disk('public')->url('members/alt.webp')));
     }
 
     public function test_drafts_and_scheduled_posts_are_hidden_from_guests(): void

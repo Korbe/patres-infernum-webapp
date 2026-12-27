@@ -49,7 +49,7 @@ function submit() {
             <AdminField
                 id="image"
                 label="Bild (optional)"
-                hint="JPG, PNG oder WebP, höchstens 15 MB. Hochformat passt am besten."
+                hint="JPG, PNG oder WebP, höchstens 15 MB. Am besten im Querformat 3:2, zum Beispiel 1536 × 1024 Pixel."
                 :error="form.errors.image"
             >
                 <ImageInput

@@ -36,22 +36,22 @@ const { order, announcement, moveByKey } = useSortableGrid(grid, {
         <ul
             v-show="order.length"
             ref="grid"
-            class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4"
+            class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
         >
             <li
                 v-for="(member, position) in order"
                 :key="member.id"
-                class="relative aspect-square cursor-grab overflow-hidden rounded-lg border bg-muted select-none active:cursor-grabbing"
+                class="relative aspect-[3/2] cursor-grab overflow-hidden rounded-lg border bg-muted select-none active:cursor-grabbing"
             >
                 <img
-                    :src="member.image_url ?? '/images/emblem.webp'"
+                    :src="member.thumb_url ?? '/images/emblem.webp'"
                     alt=""
                     draggable="false"
                     class="size-full"
                     :class="
                         member.image_url
-                            ? 'object-cover object-[50%_25%]'
-                            : 'object-contain p-[20%] pb-[35%] opacity-40'
+                            ? 'object-cover'
+                            : 'object-contain p-[8%] pb-[22%] opacity-40'
                     "
                 />
                 <div

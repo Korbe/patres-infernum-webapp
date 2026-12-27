@@ -15,6 +15,7 @@ export type Member = {
     name: string;
     role: string;
     image_url: string | null;
+    thumb_url: string | null;
     sort_order: number;
 };
 

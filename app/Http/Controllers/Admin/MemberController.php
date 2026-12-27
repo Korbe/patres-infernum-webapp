@@ -14,6 +14,8 @@ use Inertia\Response;
 
 class MemberController extends Controller
 {
+    private const NO_IMAGE = ['image_path' => null, 'thumb_path' => null];
+
     public function __construct(private readonly ImageStore $images) {}
 
     public function index(): Response
@@ -32,7 +34,7 @@ class MemberController extends Controller
     {
         Member::query()->create([
             ...$request->safe()->only(['name', 'role']),
-            'image_path' => $this->uploadedPath($request),
+            ...$this->uploadedImage($request) ?? self::NO_IMAGE,
             'sort_order' => (int) Member::query()->max('sort_order') + 1,
         ]);
 
@@ -46,13 +48,13 @@ class MemberController extends Controller
 
     public function update(MemberRequest $request, Member $member): RedirectResponse
     {
-        $old = $member->image_path;
-        $new = $this->uploadedPath($request) ?? ($request->boolean('remove_image') ? null : $old);
+        $old = $member->only(['image_path', 'thumb_path']);
+        $new = $this->uploadedImage($request) ?? ($request->boolean('remove_image') ? self::NO_IMAGE : $old);
 
-        $member->update([...$request->safe()->only(['name', 'role']), 'image_path' => $new]);
+        $member->update([...$request->safe()->only(['name', 'role']), ...$new]);
 
         if ($old !== $new) {
-            $this->images->delete($old);
+            $this->images->delete(...array_values($old));
         }
 
         return $this->done('admin.members.index', 'Mitglied gespeichert.');
@@ -68,15 +70,24 @@ class MemberController extends Controller
     public function destroy(Member $member): RedirectResponse
     {
         $member->delete();
-        $this->images->delete($member->image_path);
+        $this->images->delete($member->image_path, $member->thumb_path);
 
         return $this->done('admin.members.index', 'Mitglied gelöscht.');
     }
 
-    private function uploadedPath(MemberRequest $request): ?string
+    /**
+     * @return array{image_path: string, thumb_path: string}|null
+     */
+    private function uploadedImage(MemberRequest $request): ?array
     {
         $file = $request->file('image');
 
-        return $file ? $this->images->store($file, 'members', 1000)['path'] : null;
+        if (! $file) {
+            return null;
+        }
+
+        $stored = $this->images->storeWithThumbnail($file, 'members');
+
+        return ['image_path' => $stored['path'], 'thumb_path' => $stored['thumb_path']];
     }
 }
