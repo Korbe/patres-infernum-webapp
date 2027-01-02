@@ -36,6 +36,7 @@ const links = [
 const open = ref(false);
 const scrolled = ref(false);
 const signedIn = computed(() => Boolean(page.props.auth.user));
+const year = new Date().getFullYear();
 
 const onScroll = () => (scrolled.value = window.scrollY > 24);
 const onKey = (event: KeyboardEvent) => {
@@ -219,6 +220,7 @@ onBeforeUnmount(() => {
                 <ul
                     class="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-5 py-5 text-sm text-smoke md:px-8"
                 >
+                    <li>© {{ year }} {{ club.name }}</li>
                     <li>
                         <Link :href="imprint()" class="hover:text-blaze"
                             >Impressum</Link

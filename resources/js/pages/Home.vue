@@ -19,6 +19,7 @@ const props = defineProps<{
 }>();
 
 const next = computed(() => props.upcoming[0]);
+const year = new Date().getFullYear();
 
 const history = [
     {
@@ -98,7 +99,7 @@ const history = [
                 <p
                     class="mt-4 max-w-xl text-lg leading-relaxed text-bone-light"
                 >
-                    Freut euch mit uns auf die Saison {{ season }}. Wir hoffen,
+                    Freut euch mit uns auf die Saison {{ year }}. Wir hoffen,
                     wir sehen uns bei zahlreichen Läufen. Teuflische Grüße,
                     Patres Infernum
                 </p>
