@@ -19,11 +19,12 @@ const kind = computed(() => {
 });
 const when = computed(() => {
     const { starts_on: start, ends_on: end, starts_at: time } = props.event;
-    const { weekday, month, year } = date.value;
+    const long = (day: string) =>
+        formatDay(day, { day: 'numeric', month: 'long', year: 'numeric' });
     const days =
         end && end !== start
-            ? `${month} ${year}, bis ${formatDay(end)}`
-            : `${weekday}, ${month} ${year}`;
+            ? `${long(start)} bis ${long(end)}`
+            : `${date.value.weekday}, ${long(start)}`;
 
     return time ? `${days}, ab ${time} Uhr` : days;
 });

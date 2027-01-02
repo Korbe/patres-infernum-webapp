@@ -146,7 +146,8 @@ const { choice, reopen } = useConsent(club.value.analyticsId);
             </button>
         </template>
 
-        <h2>Facebook und Instagram</h2>
+        <!-- Der Verein verlinkt /datenschutz#social-media in seinen Profilen, die id daher nicht ändern. -->
+        <h2 id="social-media" class="scroll-mt-28">Facebook und Instagram</h2>
         <p>
             Wir haben eine Seite auf Facebook und ein Profil auf Instagram.
             Anbieter ist die Meta Platforms Ireland Limited, Merrion Road,
@@ -223,7 +224,8 @@ const { choice, reopen } = useConsent(club.value.analyticsId);
                 class="site-link"
                 >österreichischen Datenschutzbehörde</a
             >
-            beschweren.
+            beschweren: Barichgasse 40–42, 1030 Wien,
+            <a href="mailto:dsb@dsb.gv.at" class="site-link">dsb@dsb.gv.at</a>.
         </p>
     </div>
 </template>
